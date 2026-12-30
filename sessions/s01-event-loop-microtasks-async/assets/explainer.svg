@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 348" role="img" aria-labelledby="title desc">
+<title id="title">Where can health requests run?</title>
+<desc id="desc">One continuous report leaves all six groups of requests waiting until 24 milliseconds. Six smaller chunks let the first group get replies at 4 milliseconds. Simulated CPU time is identical.</desc>
+<style>
+text{font:15px system-ui,sans-serif;fill:#b7cbe2}
+.head{font-size:23px;fill:#f8fafc;font-weight:700}
+.label{font-weight:600;fill:#f1f5f9}
+.note{font:14px monospace;fill:#6ee7cb}
+.cpu{fill:#ffba77}.probe{fill:#6ee7cb}
+.guide{stroke:#33465e;stroke-dasharray:3 5}
+.cursor{animation:slide 6s linear infinite}
+.g1{animation:show1 6s steps(1,end) infinite}
+@keyframes show1{0%{opacity:.24}13.33%,100%{opacity:1}}
+.g2{animation:show2 6s steps(1,end) infinite}
+@keyframes show2{0%{opacity:.24}26.67%,100%{opacity:1}}
+.g3{animation:show3 6s steps(1,end) infinite}
+@keyframes show3{0%{opacity:.24}40.00%,100%{opacity:1}}
+.g4{animation:show4 6s steps(1,end) infinite}
+@keyframes show4{0%{opacity:.24}53.33%,100%{opacity:1}}
+.g5{animation:show5 6s steps(1,end) infinite}
+@keyframes show5{0%{opacity:.24}66.67%,100%{opacity:1}}
+.g6{animation:show6 6s steps(1,end) infinite}
+@keyframes show6{0%{opacity:.24}80.00%,100%{opacity:1}}
+@keyframes slide{0%{transform:translateX(0)}80%,100%{transform:translateX(600px)}}
+@media(prefers-reduced-motion:reduce){.cursor{display:none}circle{animation:none!important}}
+</style>
+<rect width="870" height="348" rx="18" fill="#0f172a"/>
+<text x="28" y="42" class="head">One report, two response patterns</text>
+<rect x="602" y="28" width="16" height="12" rx="2" class="cpu"/><text x="626" y="40">CPU</text>
+<circle cx="705" cy="34" r="6" class="probe"/><text x="719" y="40">Health replies</text>
+<path class="guide" d="M210 88V282 M310 88V282 M410 88V282 M510 88V282 M610 88V282 M710 88V282 M810 88V282"/>
+<g text-anchor="middle">
+<text x="210" y="80">0</text><text x="310" y="80">4</text><text x="410" y="80">8</text>
+<text x="510" y="80">12</text><text x="610" y="80">16</text><text x="710" y="80">20</text><text x="810" y="80">24 ms</text>
+</g>
+<text class="label" x="28" y="125">Continuous call</text>
+<text class="note" x="28" y="159">First at 24 ms</text>
+<rect x="210" y="106" width="600" height="25" rx="5" class="cpu"/>
+<path d="M210 154 H810" stroke="#53657a" stroke-width="2"/>
+<text x="454" y="174">Probes wait</text>
+<circle cx="810" cy="154" r="10" class="probe g6"/>
+<text class="label" x="28" y="225">Resume at check</text>
+<text class="note" x="28" y="259">First at 4 ms</text>
+<path d="M210 254 H810" stroke="#53657a" stroke-width="2"/>
+<g class="cpu">
+<rect x="210" y="206" width="97" height="25" rx="5"/><rect x="310" y="206" width="97" height="25" rx="5"/>
+<rect x="410" y="206" width="97" height="25" rx="5"/><rect x="510" y="206" width="97" height="25" rx="5"/>
+<rect x="610" y="206" width="97" height="25" rx="5"/><rect x="710" y="206" width="100" height="25" rx="5"/>
+</g>
+<g class="probe">
+<circle cx="310" cy="254" r="7" class="g1"/><circle cx="410" cy="254" r="7" class="g2"/>
+<circle cx="510" cy="254" r="7" class="g3"/><circle cx="610" cy="254" r="7" class="g4"/>
+<circle cx="710" cy="254" r="7" class="g5"/><circle cx="810" cy="254" r="7" class="g6"/>
+</g>
+<path d="M210 90V280" stroke="#fff" stroke-width="2" class="cursor"/>
+<text x="28" y="317">Scheduling model · 24 ms of CPU in both runs · One probe per ms · Dots mark groups of replies</text>
+</svg>

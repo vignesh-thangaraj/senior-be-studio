@@ -11,13 +11,13 @@
 ## Live Studio Progress
 
 <!-- BE_STATS_START -->
-**Published Sessions:** 0 / 30 · **Core (`P0`):** 0 / 25 · **Depth (`P1`):** 0 / 5 · **Extensions (`E01`–`E06`):** 0 / 6 · **Last Updated:** _Ready to launch `S01`_
+**Published Sessions:** 1 / 30 · **Core (`P0`):** 1 / 25 · **Depth (`P1`):** 0 / 5 · **Extensions (`E01`–`E06`):** 0 / 6 · **Last Updated:** 2026-12-30
 <!-- BE_STATS_END -->
 
 <!-- BE_INDEX_START -->
 | ID | Phase | Tier | Session | Live Visualizer | Studio Links |
 | :---: | :---: | :---: | :--- | :---: | :--- |
-| — | — | — | _No sessions published yet. Message **Senior BE Studio** bot with `"Build S01"` to start!_ | — | — |
+| **S01** | P1 | `P0` | Event loop, microtasks and asynchronous execution | [▶ Launch](https://vignesh-thangaraj.github.io/senior-be-studio/sessions/s01-event-loop-microtasks-async/explainer/) | [Blind Challenge](sessions/s01-event-loop-microtasks-async/CHALLENGE.md) · [Guide](sessions/s01-event-loop-microtasks-async/README.md) · [Decision Log](sessions/s01-event-loop-microtasks-async/DECISION_LOG.md) |
 <!-- BE_INDEX_END -->
 
 ---

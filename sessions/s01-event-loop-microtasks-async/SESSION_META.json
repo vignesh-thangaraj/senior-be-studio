@@ -1,0 +1,25 @@
+{
+  "id": "S01",
+  "kind": "session",
+  "number": 1,
+  "phase": 1,
+  "tier": "P0",
+  "slug": "s01-event-loop-microtasks-async",
+  "folder": "s01-event-loop-microtasks-async",
+  "date": "2026-12-30",
+  "topic": "Event loop, microtasks and asynchronous execution",
+  "summary": "Event loop, microtasks and asynchronous execution — Investigate why a health endpoint stalls during a report request.",
+  "challenge": "Investigate why a health endpoint stalls during a report request.",
+  "evidence": "Predict the execution order and compare event-loop delay before and after the change.",
+  "hasInteractiveExplainer": true,
+  "entryPoints": {
+    "challenge": "CHALLENGE.md",
+    "readme": "README.md",
+    "explainer": "explainer/index.html",
+    "svg": "assets/explainer.svg",
+    "starter": "src/lab.ts",
+    "tests": "tests/lab.spec.ts",
+    "reference": "reference/lab.ts",
+    "decisionLog": "DECISION_LOG.md"
+  }
+}
