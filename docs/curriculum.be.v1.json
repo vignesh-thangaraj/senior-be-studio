@@ -1,0 +1,333 @@
+{
+  "version": "1.0",
+  "schemaVersion": "1.0.0",
+  "status": "FINAL FROZEN",
+  "frozenDate": "2026-12-30",
+  "practiceApp": "QA Harness scenario review queue",
+  "stack": ["TypeScript", "Node.js", "NestJS", "PostgreSQL", "Redis", "RabbitMQ", "Docker Compose"],
+  "totalSessions": 30,
+  "totalExtensions": 6,
+  "tierCounts": { "P0": 25, "P1": 5 },
+  "sessions": [
+    {
+      "id": "S01", "number": 1, "phase": 1, "phaseTitle": "Node.js and application fundamentals", "tier": "P0",
+      "slug": "s01-event-loop-microtasks-async",
+      "topic": "Event loop, microtasks and asynchronous execution",
+      "challenge": "Investigate why a health endpoint stalls during a report request.",
+      "evidence": "Predict the execution order and compare event-loop delay before and after the change.",
+      "originalModules": ["BE-01"],
+      "simulationSpec": "Interactive Node.js libuv Event Loop visualizer showing Call Stack, Microtask Queue, Timers/Poll phases, and /health p99 event-loop lag spiking during synchronous report computation."
+    },
+    {
+      "id": "S02", "number": 2, "phase": 1, "phaseTitle": "Node.js and application fundamentals", "tier": "P0",
+      "slug": "s02-promises-bounded-concurrency-cancellation",
+      "topic": "Promises, bounded concurrency and cancellation",
+      "challenge": "Process 1,000 mock lookups without overwhelming a dependency.",
+      "evidence": "Record peak concurrency, cancel the batch and verify that no new work starts after cancellation.",
+      "originalModules": ["BE-01"],
+      "simulationSpec": "Interactive Bounded Concurrency Pool & AbortController visualizer tracking active slots, queued tasks, peak concurrency watermark, and immediate post-abort halt."
+    },
+    {
+      "id": "S03", "number": 3, "phase": 1, "phaseTitle": "Node.js and application fundamentals", "tier": "P0",
+      "slug": "s03-streams-pipelines-backpressure",
+      "topic": "Streams, pipelines and backpressure",
+      "challenge": "Import a large CSV into a slow destination.",
+      "evidence": "Compare memory use across two input sizes and reconcile accepted and rejected row counts.",
+      "originalModules": ["BE-01"],
+      "simulationSpec": "Interactive Stream Backpressure visualizer comparing naive unbounded read-all memory growth against Node pipeline() highWaterMark pause/drain cycles."
+    },
+    {
+      "id": "S04", "number": 4, "phase": 1, "phaseTitle": "Node.js and application fundamentals", "tier": "P1",
+      "slug": "s04-worker-threads-profiling-memory",
+      "topic": "Worker threads, CPU profiling and memory diagnostics",
+      "challenge": "Find the cause of rising latency during repeated exports.",
+      "evidence": "Use a CPU profile or heap snapshot to justify the fix, then repeat the workload.",
+      "originalModules": ["BE-01"],
+      "simulationSpec": "Interactive Main-Thread vs Worker-Thread Offload & Retained-Heap Growth visualizer showing GC pause spikes from leaked export buffers."
+    },
+    {
+      "id": "S05", "number": 5, "phase": 1, "phaseTitle": "Node.js and application fundamentals", "tier": "P0",
+      "slug": "s05-typescript-domain-modelling",
+      "topic": "TypeScript, domain modelling and business rules",
+      "challenge": "Implement the review lifecycle independently of NestJS.",
+      "evidence": "Reject an invalid transition, preserve earlier revisions and test the rules without an HTTP server.",
+      "originalModules": ["BE-02"],
+      "simulationSpec": "Interactive QA Harness Review State Machine visualizer stepping through pending -> approved/rejected/revision_requested transitions, revision history immutability, and invalid-transition rejection."
+    },
+    {
+      "id": "S06", "number": 6, "phase": 2, "phaseTitle": "HTTP, NestJS and API design", "tier": "P1",
+      "slug": "s06-http-lifecycle-headers-status",
+      "topic": "HTTP lifecycle, headers, methods and status codes",
+      "challenge": "Build one review endpoint in plain Node.js.",
+      "evidence": "Demonstrate a successful request, malformed input and an unsupported method.",
+      "originalModules": ["BE-02", "BE-11"],
+      "simulationSpec": "Interactive Raw HTTP Request/Response Lifecycle visualizer inspecting method routing (405 + Allow), Content-Type/body parsing (400/415), and x-request-id header propagation."
+    },
+    {
+      "id": "S07", "number": 7, "phase": 2, "phaseTitle": "HTTP, NestJS and API design", "tier": "P0",
+      "slug": "s07-nestjs-modules-di-boundaries",
+      "topic": "NestJS modules, dependency injection, scopes and boundaries",
+      "challenge": "Refactor a controller that mixes HTTP, business rules and persistence.",
+      "evidence": "Swap the repository implementation without changing the business rules.",
+      "originalModules": ["BE-02"],
+      "simulationSpec": "Interactive NestJS DI Graph & Scope visualizer contrasting DEFAULT singleton vs REQUEST-scoped instantiation fan-out and repository interface swapping."
+    },
+    {
+      "id": "S08", "number": 8, "phase": 2, "phaseTitle": "HTTP, NestJS and API design", "tier": "P0",
+      "slug": "s08-runtime-validation-rfc9457-contracts",
+      "topic": "Runtime validation, exceptions and API contracts",
+      "challenge": "Make inconsistent API failures predictable for a client.",
+      "evidence": "Contract tests distinguish invalid input, a missing resource and a conflicting decision using RFC 9457 problem details.",
+      "originalModules": ["BE-02", "BE-15"],
+      "simulationSpec": "Interactive NestJS Pipeline & RFC 9457 Exception Mapper visualizer routing invalid Zod input (400/422), missing revision (404), and domain conflict (409) into uniform Problem Details."
+    },
+    {
+      "id": "S09", "number": 9, "phase": 2, "phaseTitle": "HTTP, NestJS and API design", "tier": "P0",
+      "slug": "s09-filtering-cursor-pagination-evolution",
+      "topic": "Filtering, sorting, pagination and API evolution",
+      "challenge": "Keep the review list navigable when timestamps tie and new rows arrive.",
+      "evidence": "Page through a fixed set of original rows without repeats and demonstrate compatibility with an older client.",
+      "originalModules": ["BE-02", "BE-11"],
+      "simulationSpec": "Interactive Offset vs Composite Keyset Cursor Pagination visualizer showing duplicate/skipped rows during live inserts and tie-breaker (created_at, id) stability."
+    },
+    {
+      "id": "S10", "number": 10, "phase": 2, "phaseTitle": "HTTP, NestJS and API design", "tier": "P0",
+      "slug": "s10-authentication-sessions-jwt-expiry",
+      "topic": "Authentication, sessions, JWTs and expiry",
+      "challenge": "Add sign-in and sign-out with one chosen authentication model.",
+      "evidence": "Test expiry and logout behaviour, then explain how the alternative model would handle revocation.",
+      "originalModules": ["BE-03", "BE-15"],
+      "simulationSpec": "Interactive Stateful Session Store vs Stateless JWT Expiry & Revocation visualizer comparing immediate logout invalidation against short-lived access + refresh token revocation."
+    },
+    {
+      "id": "S11", "number": 11, "phase": 2, "phaseTitle": "HTTP, NestJS and API design", "tier": "P0",
+      "slug": "s11-authorization-rbac-tenant-isolation",
+      "topic": "Authorization, RBAC and tenant isolation",
+      "challenge": "Restrict reads and approvals by project membership and role.",
+      "evidence": "Verify allowed and denied operations for two projects through direct API calls.",
+      "originalModules": ["BE-03", "BE-06", "BE-15"],
+      "simulationSpec": "Interactive Multi-Tenant RBAC Policy Evaluator visualizer testing cross-project IDOR probes (403/404) and viewer vs reviewer permission boundaries."
+    },
+    {
+      "id": "S12", "number": 12, "phase": 3, "phaseTitle": "PostgreSQL and data integrity", "tier": "P0",
+      "slug": "s12-relational-modelling-keys-constraints",
+      "topic": "Relational modelling, keys and constraints",
+      "challenge": "Model projects, scenarios, revisions and decisions.",
+      "evidence": "Migrate an empty database and show which invalid records the database rejects independently of the API.",
+      "originalModules": ["BE-04"],
+      "simulationSpec": "Interactive Relational Constraint Enforcement visualizer firing invalid inserts (orphan FK, duplicate revision_number, missing reject reason CHECK, duplicate job) at Postgres constraints."
+    },
+    {
+      "id": "S13", "number": 13, "phase": 3, "phaseTitle": "PostgreSQL and data integrity", "tier": "P0",
+      "slug": "s13-joins-ctes-window-functions",
+      "topic": "Joins, aggregation, CTEs and window functions",
+      "challenge": "Report pending counts and the latest revision per scenario.",
+      "evidence": "Include projects with zero pending reviews and resolve tied timestamps consistently.",
+      "originalModules": ["BE-04"],
+      "simulationSpec": "Interactive SQL Pipeline visualizer contrasting INNER vs LEFT JOIN (preserving 0-count projects) and ROW_NUMBER() OVER (PARTITION BY scenario_id ORDER BY created_at DESC, id DESC)."
+    },
+    {
+      "id": "S14", "number": 14, "phase": 3, "phaseTitle": "PostgreSQL and data integrity", "tier": "P0",
+      "slug": "s14-orm-generated-sql-n-plus-1",
+      "topic": "ORM behaviour, generated SQL and N+1 queries",
+      "challenge": "Investigate why listing more scenarios triggers more database calls.",
+      "evidence": "Compare query counts for 10 and 100 scenarios and verify identical response content after the fix.",
+      "originalModules": ["BE-04"],
+      "simulationSpec": "Interactive Query Counter & Round-Trip Latency visualizer comparing N+1 lazy loading (101 RTTs) against single batched JOIN/IN loading (1–2 RTTs)."
+    },
+    {
+      "id": "S15", "number": 15, "phase": 3, "phaseTitle": "PostgreSQL and data integrity", "tier": "P0",
+      "slug": "s15-indexes-selectivity-execution-plans",
+      "topic": "Indexes, selectivity and execution plans",
+      "challenge": "Investigate a slow pending-review query on 200,000 seeded rows.",
+      "evidence": "Compare plans, buffers and latency on the same workload. Explain the write cost of any new index.",
+      "originalModules": ["BE-05"],
+      "simulationSpec": "Interactive B+ Tree Selectivity & EXPLAIN (ANALYZE, BUFFERS) visualizer comparing Seq Scan vs wrong-column-order composite index vs optimal (project_id, status, created_at) index."
+    },
+    {
+      "id": "S16", "number": 16, "phase": 3, "phaseTitle": "PostgreSQL and data integrity", "tier": "P0",
+      "slug": "s16-transactions-isolation-mvcc",
+      "topic": "Transactions, isolation levels and MVCC",
+      "challenge": "Save a decision and its audit history together.",
+      "evidence": "Force the audit write to fail and show that no partial decision survives.",
+      "originalModules": ["BE-06"],
+      "simulationSpec": "Interactive PostgreSQL Transaction & MVCC Snapshot visualizer showing partial-write corruption without BEGIN/COMMIT vs atomic ROLLBACK on mid-transaction failure."
+    },
+    {
+      "id": "S17", "number": 17, "phase": 3, "phaseTitle": "PostgreSQL and data integrity", "tier": "P0",
+      "slug": "s17-concurrent-writes-optimistic-row-locks",
+      "topic": "Concurrent writes, optimistic locking and row locks",
+      "challenge": "Let two reviewers decide the same revision simultaneously.",
+      "evidence": "Force both requests to observe the same version. Verify one winner, one conflict and one stored decision.",
+      "originalModules": ["BE-06"],
+      "simulationSpec": "Interactive Two-Reviewer Concurrency Race visualizer comparing Lost Update vs Optimistic Locking (WHERE version = $1 -> 409) vs Pessimistic SELECT FOR UPDATE."
+    },
+    {
+      "id": "S18", "number": 18, "phase": 3, "phaseTitle": "PostgreSQL and data integrity", "tier": "P0",
+      "slug": "s18-deadlocks-lock-waits-connection-pools",
+      "topic": "Deadlocks, lock waits and connection pools",
+      "challenge": "Diagnose why requests queue while database CPU usage stays low.",
+      "evidence": "Distinguish waiting for a connection from waiting for a lock and verify recovery under the same load.",
+      "originalModules": ["BE-06", "BE-13"],
+      "simulationSpec": "Interactive Wait-For Deadlock Graph & Connection Pool Exhaustion visualizer separating pool-checkout starvation from row-lock wait cycles and deterministic lock ordering."
+    },
+    {
+      "id": "S19", "number": 19, "phase": 3, "phaseTitle": "PostgreSQL and data integrity", "tier": "P1",
+      "slug": "s19-schema-migrations-backward-compatibility",
+      "topic": "Schema migrations and backward compatibility",
+      "challenge": "Introduce a required field while old and new application versions coexist.",
+      "evidence": "Run both versions during migration and demonstrate a safe application rollback before removing the old field.",
+      "originalModules": ["BE-04"],
+      "simulationSpec": "Interactive Expand-and-Contract Zero-Downtime Migration timeline showing why adding NOT NULL directly breaks v1 pods while nullable -> backfill -> dual-write -> constraint -> contract survives rollback."
+    },
+    {
+      "id": "S20", "number": 20, "phase": 4, "phaseTitle": "Reliability and distributed applications", "tier": "P0",
+      "slug": "s20-redis-caching-invalidation-stampedes",
+      "topic": "Redis caching, invalidation and cache stampedes",
+      "challenge": "Handle a burst of requests for an expired dashboard summary.",
+      "evidence": "Count database calls during the burst and verify that a new decision becomes visible within the agreed freshness window.",
+      "originalModules": ["BE-07"],
+      "simulationSpec": "Interactive Cache Stampede & Singleflight Coalescing visualizer comparing 50 concurrent cold Postgres hits against 1 coalesced recomputation + TTL invalidation."
+    },
+    {
+      "id": "S21", "number": 21, "phase": 4, "phaseTitle": "Reliability and distributed applications", "tier": "P0",
+      "slug": "s21-rate-limiting-resource-protection",
+      "topic": "Rate limiting and resource protection",
+      "challenge": "Keep one busy tenant from consuming all request capacity.",
+      "evidence": "Exercise two tenants concurrently and verify the limit, retry guidance and service for the second tenant.",
+      "originalModules": ["BE-07"],
+      "simulationSpec": "Interactive Per-Tenant Token Bucket / Sliding-Window Redis Lua Rate Limiter visualizer showing noisy Tenant A throttled (429 + Retry-After) while Tenant B stays 200 OK."
+    },
+    {
+      "id": "S22", "number": 22, "phase": 4, "phaseTitle": "Reliability and distributed applications", "tier": "P0",
+      "slug": "s22-timeouts-retries-jitter-circuit-breakers",
+      "topic": "Timeouts, retries, jitter, circuit breakers and bulkheads",
+      "challenge": "Keep the API responsive while a downstream service slows down.",
+      "evidence": "Measure total wait time and retry count. Demonstrate recovery and justify which controls were needed.",
+      "originalModules": ["BE-08"],
+      "simulationSpec": "Interactive Circuit Breaker (Closed -> Open -> Half-Open) & Exponential Backoff + Full Jitter visualizer comparing synchronized retry storms against jittered fast-fail recovery."
+    },
+    {
+      "id": "S23", "number": 23, "phase": 4, "phaseTitle": "Reliability and distributed applications", "tier": "P0",
+      "slug": "s23-api-idempotency-ambiguous-timeouts",
+      "topic": "API idempotency and ambiguous timeouts",
+      "challenge": "Lose the response to a committed approval, then retry the request.",
+      "evidence": "Return the original result for a matching retry and reject reuse of the same key with a changed payload.",
+      "originalModules": ["BE-08"],
+      "simulationSpec": "Interactive Idempotency-Key Request Lifecycle visualizer tracing committed-but-dropped response replay, request-hash verification, and key-reuse conflict rejection."
+    },
+    {
+      "id": "S24", "number": 24, "phase": 4, "phaseTitle": "Reliability and distributed applications", "tier": "P0",
+      "slug": "s24-rabbitmq-acks-redelivery-dlq",
+      "topic": "RabbitMQ, acknowledgements, redelivery and dead letters",
+      "challenge": "Crash a worker after it stores a job but before it acknowledges the message.",
+      "evidence": "Replay the delivery and find one stored job. Show where an invalid message ends up after bounded retries.",
+      "originalModules": ["BE-09"],
+      "simulationSpec": "Interactive RabbitMQ Delivery, Unacked Crash Redelivery, Idempotent Job Upsert & Dead-Letter Exchange (DLX/DLQ) visualizer."
+    },
+    {
+      "id": "S25", "number": 25, "phase": 4, "phaseTitle": "Reliability and distributed applications", "tier": "P0",
+      "slug": "s25-transactional-outbox-idempotent-consumers",
+      "topic": "Transactional outbox, publisher confirms and idempotent consumers",
+      "challenge": "Stop the broker during approval, then interrupt the relay after publishing.",
+      "evidence": "Recover the pending event and verify that duplicate deliveries leave one job for the approval.",
+      "originalModules": ["BE-09"],
+      "simulationSpec": "Interactive Dual-Write Failure vs Transactional Outbox + Publisher Confirms + Idempotent Consumer crash-recovery visualizer proving exactly-one stored job."
+    },
+    {
+      "id": "S26", "number": 26, "phase": 4, "phaseTitle": "Reliability and distributed applications", "tier": "P1",
+      "slug": "s26-webhooks-enterprise-apis-resumable-imports",
+      "topic": "Webhooks, enterprise APIs and resumable imports",
+      "challenge": "Resume a paginated external sync after a crash and a repeated notification.",
+      "evidence": "Reconcile source IDs, show the saved checkpoint and account for malformed rows without duplicating valid records.",
+      "originalModules": ["BE-12"],
+      "simulationSpec": "Interactive HMAC Webhook Replay Guard & Crash-Resumable Paginated Checkpoint Importer visualizer tracking cursor persistence and malformed-row quarantine."
+    },
+    {
+      "id": "S27", "number": 27, "phase": 5, "phaseTitle": "Production engineering and assessment", "tier": "P0",
+      "slug": "s27-structured-logs-opentelemetry-metrics-slos",
+      "topic": "Structured logs, OpenTelemetry, metrics and service objectives",
+      "challenge": "Diagnose a latency regression with the cause hidden.",
+      "evidence": "Trace one approval across the API, database and worker. Confirm the bottleneck with a second measurement.",
+      "originalModules": ["BE-14"],
+      "simulationSpec": "Interactive Distributed Trace Waterfall (W3C traceparent across API -> Postgres -> RabbitMQ -> Worker) & p50 vs p99 Histogram visualizer."
+    },
+    {
+      "id": "S28", "number": 28, "phase": 5, "phaseTitle": "Production engineering and assessment", "tier": "P0",
+      "slug": "s28-docker-config-readiness-graceful-shutdown",
+      "topic": "Docker, configuration, readiness and graceful shutdown",
+      "challenge": "Start the stack from a clean checkout, then stop the API during active requests.",
+      "evidence": "Show predictable startup failure for invalid configuration and account for every in-flight request during shutdown.",
+      "originalModules": ["BE-13"],
+      "simulationSpec": "Interactive SIGTERM Graceful Shutdown Drain timeline comparing abrupt kill (502 dropped in-flight requests) against readiness-flip -> drain -> DB pool close."
+    },
+    {
+      "id": "S29", "number": 29, "phase": 5, "phaseTitle": "Production engineering and assessment", "tier": "P1",
+      "slug": "s29-security-review-cicd-release-rollback",
+      "topic": "Security review, CI/CD and release rollback",
+      "challenge": "Review a change to reviewer permissions and rehearse a failed release.",
+      "evidence": "Make CI catch a permission regression, restore the previous release and verify access and stored data.",
+      "originalModules": ["BE-13", "BE-15"],
+      "simulationSpec": "Interactive CI Permission-Regression Gate & Blue/Green Release Rollback workflow visualizer verifying safe schema + permission recovery."
+    },
+    {
+      "id": "S30", "number": 30, "phase": 5, "phaseTitle": "Production engineering and assessment", "tier": "P0",
+      "slug": "s30-incident-response-machine-coding",
+      "topic": "Independent incident response and machine coding",
+      "challenge": "Diagnose a fault in an unfamiliar service and implement a small requirement under time pressure.",
+      "evidence": "Submit a working change, regression test, short incident summary and five-minute design defense.",
+      "originalModules": ["BE-10", "BE-16"],
+      "simulationSpec": "Interactive Timed Incident Triage & Bottleneck Isolation workbench correlating logs, pool metrics, queue depth, and DB locks."
+    }
+  ],
+  "extensions": [
+    {
+      "id": "E01", "number": 1, "area": "Protocols",
+      "slug": "e01-protocols-sse-ws-graphql-grpc",
+      "topic": "SSE, WebSockets, GraphQL + DataLoader, gRPC + Protobuf",
+      "whenToPull": "The product needs live updates, flexible queries, or a typed binary service contract.",
+      "challenge": "Eliminate a GraphQL resolver N+1 storm with DataLoader and stream live review decisions over SSE/WS cleanly.",
+      "evidence": "Prove query batching reduces SQL queries to 1 and live clients recover cleanly across disconnects."
+    },
+    {
+      "id": "E02", "number": 2, "area": "Enterprise identity",
+      "slug": "e02-enterprise-identity-oauth2-oidc-saml",
+      "topic": "OAuth2 authorization code + PKCE, OIDC, refresh-token rotation, SAML",
+      "whenToPull": "A customer needs federated sign-in or enterprise SSO.",
+      "challenge": "Implement refresh-token rotation with reuse detection and OAuth2 PKCE challenge verification.",
+      "evidence": "Prove replaying a rotated refresh token revokes the entire token family immediately."
+    },
+    {
+      "id": "E03", "number": 3, "area": "Database internals",
+      "slug": "e03-database-internals-rls-indexes-pgbouncer",
+      "topic": "VACUUM behaviour, GIN/partial/covering indexes, Postgres RLS, PgBouncer",
+      "whenToPull": "A measured workload or strict tenant-isolation requirement calls for deeper Postgres work.",
+      "challenge": "Enforce PostgreSQL Row-Level Security (RLS) on scenarios and verify partial + covering Index-Only Scans.",
+      "evidence": "Prove cross-tenant reads return 0 rows even when an app query omits WHERE project_id."
+    },
+    {
+      "id": "E04", "number": 4, "area": "Messaging and distributed systems",
+      "slug": "e04-messaging-distributed-kafka-fencing-hashing",
+      "topic": "Kafka partitions/offsets/consumer groups, Sagas, replication lag, leases, fencing tokens, consistent hashing",
+      "whenToPull": "The design requires replay, cross-service coordination, or partitioning.",
+      "challenge": "Reproduce a stale-lock corruption under a simulated GC pause and fix it with monotonic fencing tokens.",
+      "evidence": "Prove the storage layer rejects stale writes carrying an older fencing token."
+    },
+    {
+      "id": "E05", "number": 5, "area": "Infrastructure",
+      "slug": "e05-infrastructure-k8s-proxies-tls-mtls",
+      "topic": "Kubernetes probes, autoscaling, reverse proxies, TLS and mTLS",
+      "whenToPull": "A deployment or enterprise integration requires operational troubleshooting.",
+      "challenge": "Diagnose a CrashLoopBackOff probe misconfiguration and verify TLS/mTLS client-cert validation.",
+      "evidence": "Separate liveness from dependency readiness and verify rejected untrusted client certificates."
+    },
+    {
+      "id": "E06", "number": 6, "area": "Advanced resilience",
+      "slug": "e06-advanced-resilience-distributed-rate-limit",
+      "topic": "Distributed Redis Lua rate limiting, hot keys, multi-instance cache coordination",
+      "whenToPull": "A single-process solution stops meeting multi-instance workload requirements.",
+      "challenge": "Coordinate atomic Redis Lua sliding-window rate limits across 2 concurrent API instances.",
+      "evidence": "Prove combined throughput across both instances never exceeds the tenant limit under race load."
+    }
+  ]
+}

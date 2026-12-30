@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SESSION_META.json Schema (Senior BE Studio v1.0)",
+  "type": "object",
+  "required": [
+    "id", "kind", "number", "slug", "folder", "date", "topic",
+    "summary", "challenge", "evidence", "hasInteractiveExplainer", "entryPoints"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^(S|E)\\d{2}$" },
+    "kind": { "type": "string", "enum": ["session", "extension"] },
+    "number": { "type": "integer", "minimum": 1, "maximum": 30 },
+    "phase": { "type": ["integer", "null"], "minimum": 1, "maximum": 5 },
+    "tier": { "type": "string", "enum": ["P0", "P1", "EXT"] },
+    "slug": { "type": "string", "pattern": "^(s|e)\\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "folder": { "type": "string" },
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "topic": { "type": "string", "minLength": 5 },
+    "summary": { "type": "string", "minLength": 15 },
+    "challenge": { "type": "string", "minLength": 15 },
+    "evidence": { "type": "string", "minLength": 15 },
+    "hasInteractiveExplainer": { "type": "boolean" },
+    "entryPoints": {
+      "type": "object",
+      "required": ["challenge", "readme", "explainer", "svg", "starter", "tests", "reference", "decisionLog"],
+      "properties": {
+        "challenge": { "type": "string" },
+        "readme": { "type": "string" },
+        "explainer": { "type": "string" },
+        "svg": { "type": "string" },
+        "starter": { "type": "string" },
+        "tests": { "type": "string" },
+        "reference": { "type": "string" },
+        "decisionLog": { "type": "string" }
+      }
+    }
+  }
+}

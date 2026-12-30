@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ID}} · {{TOPIC}} — Senior BE Interactive Visualizer</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --code-bg: #0f172a;
+      --code-active: rgba(56, 189, 248, 0.22);
+    }
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --ok: #15803d;
+      --warn: #b45309;
+      --danger: #b91c1c;
+      --code-bg: #f1f5f9;
+      --code-active: rgba(2, 132, 199, 0.16);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .title-group h1 { margin: 0; font-size: 1.2rem; }
+    .meta { font-size: 0.85rem; color: var(--muted); }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-right: 6px;
+    }
+    main {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 16px;
+      display: grid;
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .controls-row, .transport-row, .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .controls-row label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    input[type="number"], input[type="text"], select, textarea {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.9rem;
+    }
+    button {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.primary {
+      background: var(--accent);
+      color: #0b1120;
+      border-color: var(--accent);
+    }
+    button.active {
+      outline: 2px solid var(--accent);
+    }
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(300px, 1.45fr) minmax(280px, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 860px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+    canvas {
+      width: 100%;
+      height: 360px;
+      display: block;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .narrator {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border-left: 4px solid var(--accent);
+      font-size: 0.92rem;
+    }
+    .code-box {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      overflow-x: auto;
+    }
+    .code-line {
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: pre;
+    }
+    .code-line.active {
+      background: var(--code-active);
+      border-left: 3px solid var(--accent);
+      font-weight: 600;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.86rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .scrubber { flex: 1; min-width: 140px; }
+    .predict-box {
+      display: grid;
+      gap: 8px;
+    }
+    .predict-feedback {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      font-size: 0.88rem;
+      display: none;
+    }
+    .predict-feedback.visible { display: block; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .tier-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .tier-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    textarea { width: 100%; min-height: 92px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title-group">
+      <div>
+        <span class="badge">{{ID}}</span>
+        <span class="badge">{{TIER}}</span>
+        <span class="badge">{{PHASE_LABEL}}</span>
+      </div>
+      <h1>{{TOPIC}}</h1>
+      <div class="meta">{{SIMULATION_SPEC}}</div>
+    </div>
+    <div>
+      <button id="themeToggle" type="button">Toggle Light/Dark</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="preset-row" style="margin-bottom: 10px;">
+        <strong>Presets:</strong>
+        <button type="button" data-preset="typical" class="active">Typical Baseline</button>
+        <button type="button" data-preset="worst">Worst Case (Stressed)</button>
+        <button type="button" data-preset="edge">Edge / Crash Boundary</button>
+      </div>
+      <div class="controls-row">
+        <label>Mode:
+          <select id="modeSelect">
+            <option value="broken">Broken Baseline</option>
+            <option value="fixed">Fixed Architecture</option>
+          </select>
+        </label>
+        <label>Workload / Requests:
+          <input id="workloadInput" type="number" min="2" max="100" value="12" />
+        </label>
+        <label>Concurrency / Burst:
+          <input id="concurrencyInput" type="number" min="1" max="32" value="4" />
+        </label>
+        <button id="applyInputsBtn" type="button" class="primary">Apply &amp; Rebuild Trace</button>
+      </div>
+    </section>
+
+    <section class="card predict-box">
+      <div>
+        <strong>Predict Before Reveal:</strong>
+        <span id="experimentSpec" class="meta">Change one parameter above, hold the rest constant, and predict the decisive state transition before revealing.</span>
+      </div>
+      <div class="controls-row">
+        <input id="predictionInput" type="text" placeholder="Enter your 1-line prediction before running..." style="flex: 1; min-width: 220px;" />
+        <button id="revealPredictBtn" type="button">Reveal &amp; Compare Outcome</button>
+      </div>
+      <div id="predictFeedback" class="predict-feedback"></div>
+    </section>
+
+    <section class="workspace">
+      <div class="card">
+        <canvas id="simCanvas" width="760" height="360"></canvas>
+        <div class="transport-row" style="margin-top: 10px;">
+          <button id="playPauseBtn" type="button" class="primary">▶ Play</button>
+          <button id="prevStepBtn" type="button">⏮ Step</button>
+          <button id="nextStepBtn" type="button">⏭ Step</button>
+          <button id="replayBtn" type="button">↻ Replay</button>
+          <input id="timelineScrubber" class="scrubber" type="range" min="0" max="0" value="0" aria-label="Simulation timeline scrubber" />
+          <span id="stepCounter" class="meta">Step 1 / 1</span>
+          <label class="meta">Speed:
+            <select id="speedSelect">
+              <option value="0.5">0.5x</option>
+              <option value="1" selected>1x</option>
+              <option value="2">2x</option>
+            </select>
+          </label>
+        </div>
+        <div id="narratorBox" class="narrator">Select a preset or apply custom inputs to inspect each step.</div>
+      </div>
+
+      <div class="card">
+        <strong>Synchronized Execution Trace</strong>
+        <div id="codeBox" class="code-box" style="margin-top: 8px;"></div>
+        <table>
+          <thead>
+            <tr><th>Metric / State</th><th>Observed Value</th></tr>
+          </thead>
+          <tbody id="stateTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <strong>Misconception Checks</strong>
+        <details style="margin-top: 8px;">
+          <summary>Check 1: Why does naive handling pass low-traffic smoke tests?</summary>
+          <p class="meta">Low single-request tests hide contention, unbounded queues, and crash windows until concurrency or failure injection exposes the invariant break.</p>
+        </details>
+        <details style="margin-top: 8px;">
+          <summary>Check 2: What proves the fix holds under failure?</summary>
+          <p class="meta">A deterministic test that fails before the fix, passes after the fix, and fails again when reverted.</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <strong>Blank-Sheet Decision Defense &amp; Self-Assessment</strong>
+        <div class="meta">Saved locally in browser storage separately from automated tests.</div>
+        <textarea id="notesBox" placeholder="Explain root cause, invariant enforced, and when you would choose an alternative..."></textarea>
+        <div class="tier-row" id="selfAssessRow">
+          <label class="tier-pill"><input type="checkbox" value="recognize" /> Recognize</label>
+          <label class="tier-pill"><input type="checkbox" value="explain" /> Explain</label>
+          <label class="tier-pill"><input type="checkbox" value="predict" /> Predict</label>
+          <label class="tier-pill"><input type="checkbox" value="build_debug" /> Build &amp; Debug</label>
+          <label class="tier-pill"><input type="checkbox" value="transfer" /> Transfer</label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const SESSION_ID = "{{ID}}";
+      const NOTES_KEY = "be_notes_" + SESSION_ID;
+      const ASSESS_KEY = "be_self_assess_" + SESSION_ID;
+
+      const CODE_LINES = [
+        "01 // QA Harness Review Queue · {{ID}}",
+        "02 async function handleRequest(input, mode) {",
+        "03   const state = inspectQueueAndResource(input);",
+        "04   if (mode === 'broken') return executeUnsafePath(state);",
+        "05   return executeGuardedInvariantPath(state);",
+        "06 }"
+      ];
+
+      const PRESETS = {
+        typical: { mode: "fixed", workload: 12, concurrency: 4, spec: "Typical baseline: 12 requests at concurrency 4. Compare steady latency and invariant count." },
+        worst: { mode: "broken", workload: 60, concurrency: 16, spec: "Worst case (stressed contention): 60 requests at concurrency 16 in broken mode." },
+        edge: { mode: "fixed", workload: 24, concurrency: 16, spec: "Edge / crash boundary: same burst under guarded architecture proving zero invariant drift." }
+      };
+
+      const canvas = document.getElementById("simCanvas");
+      const ctx = canvas.getContext("2d");
+      const modeSelect = document.getElementById("modeSelect");
+      const workloadInput = document.getElementById("workloadInput");
+      const concurrencyInput = document.getElementById("concurrencyInput");
+      const scrubber = document.getElementById("timelineScrubber");
+      const stepCounter = document.getElementById("stepCounter");
+      const narratorBox = document.getElementById("narratorBox");
+      const codeBox = document.getElementById("codeBox");
+      const stateTableBody = document.getElementById("stateTableBody");
+      const playPauseBtn = document.getElementById("playPauseBtn");
+      const speedSelect = document.getElementById("speedSelect");
+      const experimentSpec = document.getElementById("experimentSpec");
+      const predictionInput = document.getElementById("predictionInput");
+      const predictFeedback = document.getElementById("predictFeedback");
+
+      let steps = [];
+      let currentStep = 0;
+      let isPlaying = false;
+      let rafId = 0;
+      let lastFrameTs = 0;
+
+      function buildTrace(mode, workload, concurrency) {
+        const total = Math.max(2, Math.min(100, Number(workload) || 12));
+        const conc = Math.max(1, Math.min(32, Number(concurrency) || 4));
+        const frames = [];
+        const stages = 8;
+        for (let i = 0; i < stages; i++) {
+          const progress = (i + 1) / stages;
+          const processed = Math.round(total * progress);
+          const inFlight = mode === "broken" ? Math.min(total, conc * 2) : Math.min(conc, Math.max(1, total - processed + 1));
+          const lagMs = mode === "broken" ? Math.round(25 + conc * 18 * progress) : Math.round(8 + conc * 2.2);
+          const anomalies = mode === "broken" && i >= 3 ? Math.max(1, Math.floor((conc * progress) / 2)) : 0;
+          const activeLine = i === 0 ? 1 : i === 1 ? 2 : mode === "broken" ? 3 : 4;
+          frames.push({
+            index: i,
+            mode,
+            total,
+            concurrency: conc,
+            processed,
+            inFlight,
+            lagMs,
+            anomalies,
+            activeLine,
+            narration: mode === "broken"
+              ? "Step " + (i + 1) + ": Unbounded / unguarded path processed " + processed + "/" + total + " items; lag=" + lagMs + "ms, anomalies=" + anomalies + "."
+              : "Step " + (i + 1) + ": Guarded invariant path processed " + processed + "/" + total + " items; bounded in-flight=" + inFlight + ", lag=" + lagMs + "ms, anomalies=0."
+          });
+        }
+        return frames;
+      }
+
+      function renderCode(activeLine) {
+        codeBox.innerHTML = CODE_LINES.map(function (line, idx) {
+          return '<div class="code-line' + (idx === activeLine ? ' active' : '') + '">' + line.replace(/</g, "&lt;") + "</div>";
+        }).join("");
+      }
+
+      function renderTable(step) {
+        const rows = [
+          ["Mode", step.mode === "broken" ? "Broken Baseline" : "Fixed Architecture"],
+          ["Processed / Total", step.processed + " / " + step.total],
+          ["Active In-Flight", String(step.inFlight)],
+          ["Observed Latency / Lag", step.lagMs + " ms"],
+          ["Invariant Violations", String(step.anomalies)]
+        ];
+        stateTableBody.innerHTML = rows.map(function (r) {
+          return "<tr><td>" + r[0] + "</td><td><strong>" + r[1] + "</strong></td></tr>";
+        }).join("");
+      }
+
+      function drawCanvas(step) {
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        const width = Math.max(300, Math.floor(rect.width || 760));
+        const height = 360;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const isLight = document.documentElement.getAttribute("data-theme") === "light";
+        ctx.fillStyle = isLight ? "#f1f5f9" : "#0f172a";
+        ctx.fillRect(0, 0, width, height);
+
+        ctx.fillStyle = isLight ? "#0f172a" : "#e2e8f0";
+        ctx.font = "600 15px -apple-system, sans-serif";
+        ctx.fillText(SESSION_ID + " · " + (step.mode === "broken" ? "Broken Baseline" : "Fixed Architecture"), 18, 30);
+
+        const barW = Math.max(180, width - 36);
+        const pct = step.processed / Math.max(1, step.total);
+        ctx.fillStyle = isLight ? "#cbd5e1" : "#1e293b";
+        ctx.fillRect(18, 56, barW, 28);
+        ctx.fillStyle = step.anomalies > 0 ? "#ef4444" : "#22c55e";
+        ctx.fillRect(18, 56, Math.round(barW * pct), 28);
+        ctx.fillStyle = isLight ? "#0f172a" : "#ffffff";
+        ctx.font = "600 13px ui-monospace, monospace";
+        ctx.fillText("Progress: " + step.processed + " / " + step.total, 28, 75);
+
+        const boxes = [
+          { label: "In-Flight", value: String(step.inFlight), color: "#38bdf8" },
+          { label: "Lag (ms)", value: step.lagMs + " ms", color: step.lagMs > 120 ? "#f59e0b" : "#22c55e" },
+          { label: "Violations", value: String(step.anomalies), color: step.anomalies > 0 ? "#ef4444" : "#22c55e" }
+        ];
+        const cardW = Math.floor((width - 56) / 3);
+        boxes.forEach(function (b, idx) {
+          const x = 18 + idx * (cardW + 10);
+          ctx.fillStyle = isLight ? "#ffffff" : "#1e293b";
+          ctx.strokeStyle = b.color;
+          ctx.lineWidth = 2;
+          ctx.fillRect(x, 112, cardW, 92);
+          ctx.strokeRect(x, 112, cardW, 92);
+          ctx.fillStyle = isLight ? "#475569" : "#94a3b8";
+          ctx.font = "600 13px -apple-system, sans-serif";
+          ctx.fillText(b.label, x + 12, 138);
+          ctx.fillStyle = b.color;
+          ctx.font = "700 22px ui-monospace, monospace";
+          ctx.fillText(b.value, x + 12, 178);
+        });
+
+        ctx.fillStyle = isLight ? "#334155" : "#cbd5e1";
+        ctx.font = "500 13px -apple-system, sans-serif";
+        ctx.fillText("Step " + (step.index + 1) + " of " + steps.length + " · Scrub or step backward to verify deterministic state replay.", 18, 246);
+      }
+
+      function renderCurrent() {
+        const step = steps[currentStep] || steps[0];
+        if (!step) return;
+        scrubber.max = String(Math.max(0, steps.length - 1));
+        scrubber.value = String(currentStep);
+        stepCounter.textContent = "Step " + (currentStep + 1) + " / " + steps.length;
+        narratorBox.textContent = step.narration;
+        renderCode(step.activeLine);
+        renderTable(step);
+        drawCanvas(step);
+      }
+
+      function rebuild() {
+        stopPlayback();
+        steps = buildTrace(modeSelect.value, workloadInput.value, concurrencyInput.value);
+        currentStep = 0;
+        renderCurrent();
+      }
+
+      function stopPlayback() {
+        isPlaying = false;
+        playPauseBtn.textContent = "▶ Play";
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+
+      function tick(ts) {
+        if (!isPlaying) return;
+        const speed = Number(speedSelect.value) || 1;
+        const intervalMs = 850 / speed;
+        if (!lastFrameTs) lastFrameTs = ts;
+        if (ts - lastFrameTs >= intervalMs) {
+          lastFrameTs = ts;
+          if (currentStep < steps.length - 1) {
+            currentStep += 1;
+            renderCurrent();
+          } else {
+            stopPlayback();
+            return;
+          }
+        }
+        rafId = requestAnimationFrame(tick);
+      }
+
+      playPauseBtn.addEventListener("click", function () {
+        if (isPlaying) {
+          stopPlayback();
+        } else {
+          if (currentStep >= steps.length - 1) currentStep = 0;
+          isPlaying = true;
+          lastFrameTs = 0;
+          playPauseBtn.textContent = "⏸ Pause";
+          rafId = requestAnimationFrame(tick);
+        }
+      });
+
+      document.getElementById("prevStepBtn").addEventListener("click", function () {
+        stopPlayback();
+        currentStep = Math.max(0, currentStep - 1);
+        renderCurrent();
+      });
+
+      document.getElementById("nextStepBtn").addEventListener("click", function () {
+        stopPlayback();
+        currentStep = Math.min(steps.length - 1, currentStep + 1);
+        renderCurrent();
+      });
+
+      document.getElementById("replayBtn").addEventListener("click", function () {
+        stopPlayback();
+        currentStep = 0;
+        renderCurrent();
+      });
+
+      scrubber.addEventListener("input", function () {
+        stopPlayback();
+        currentStep = Number(scrubber.value) || 0;
+        renderCurrent();
+      });
+
+      document.getElementById("applyInputsBtn").addEventListener("click", rebuild);
+
+      document.querySelectorAll("[data-preset]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const key = btn.getAttribute("data-preset");
+          const cfg = PRESETS[key];
+          if (!cfg) return;
+          document.querySelectorAll("[data-preset]").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          modeSelect.value = cfg.mode;
+          workloadInput.value = String(cfg.workload);
+          concurrencyInput.value = String(cfg.concurrency);
+          experimentSpec.textContent = cfg.spec;
+          predictFeedback.classList.remove("visible");
+          rebuild();
+        });
+      });
+
+      document.getElementById("revealPredictBtn").addEventListener("click", function () {
+        const last = steps[steps.length - 1];
+        const guess = (predictionInput.value || "").trim() || "(no prediction typed)";
+        predictFeedback.textContent = "Your prediction: " + guess + " | Observed end state: lag=" + last.lagMs + "ms, anomalies=" + last.anomalies + ".";
+        predictFeedback.classList.add("visible");
+      });
+
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        renderCurrent();
+      });
+
+      const notesBox = document.getElementById("notesBox");
+      notesBox.value = localStorage.getItem(NOTES_KEY) || "";
+      notesBox.addEventListener("input", function () {
+        localStorage.setItem(NOTES_KEY, notesBox.value);
+      });
+
+      const savedAssess = JSON.parse(localStorage.getItem(ASSESS_KEY) || "{}");
+      document.querySelectorAll("#selfAssessRow input[type='checkbox']").forEach(function (cb) {
+        cb.checked = Boolean(savedAssess[cb.value]);
+        cb.addEventListener("change", function () {
+          savedAssess[cb.value] = cb.checked;
+          localStorage.setItem(ASSESS_KEY, JSON.stringify(savedAssess));
+        });
+      });
+
+      window.addEventListener("resize", renderCurrent);
+      rebuild();
+    })();
+  </script>
+</body>
+</html>

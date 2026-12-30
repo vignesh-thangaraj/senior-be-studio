@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Senior BE Studio — QA Harness Scenario Review Queue</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+    }
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --ok: #15803d;
+      --warn: #b45309;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 20px;
+    }
+    .wrap { max-width: 1220px; margin: 0 auto; }
+    .head-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    h1 { margin: 0 0 4px; font-size: 1.5rem; }
+    .sub { color: var(--muted); font-size: 0.92rem; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .stat {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .stat .val { font-size: 1.35rem; font-weight: 700; color: var(--accent); }
+    .stat .lbl { font-size: 0.8rem; color: var(--muted); }
+    main { padding: 20px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    button, input[type="search"] {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.88rem;
+    }
+    button { cursor: pointer; font-weight: 600; }
+    button.active { background: var(--accent); color: #0b1120; border-color: var(--accent); }
+    input[type="search"] { flex: 1; min-width: 220px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card.published { border-color: var(--accent); }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-right: 4px;
+    }
+    .badge.live { border-color: var(--ok); color: var(--ok); }
+    .card h2 { margin: 0; font-size: 1.03rem; }
+    .challenge { font-size: 0.88rem; color: var(--text); }
+    .evidence { font-size: 0.82rem; color: var(--muted); }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    a.btn {
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface-2);
+    }
+    a.btn.primary { background: var(--accent); color: #0b1120; border-color: var(--accent); }
+    .check-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="head-row">
+        <div>
+          <h1>Senior Backend Engineering Studio</h1>
+          <div class="sub">30 Stable Sessions (S01–S30) + 6 Extensions (E01–E06) · QA Harness Scenario Review Queue</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a class="btn" href="https://github.com/vignesh-thangaraj/senior-be-studio" target="_blank" rel="noopener">GitHub Repo</a>
+          <button id="exportProgressBtn" type="button">Export Progress JSON</button>
+          <button id="themeBtn" type="button">Light / Dark</button>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="val">0 / 30</div><div class="lbl">Published Sessions</div></div>
+        <div class="stat"><div class="val">0 / 25</div><div class="lbl">Core P0 Published</div></div>
+        <div class="stat"><div class="val">0 / 5</div><div class="lbl">Depth P1 Published</div></div>
+        <div class="stat"><div class="val">0 / 6</div><div class="lbl">Extensions Published</div></div>
+        <div class="stat"><div class="val" id="completedCount">0 / 36</div><div class="lbl">Marked Done Locally</div></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="toolbar">
+      <button type="button" class="filter-btn active" data-filter="all">All (36)</button>
+      <button type="button" class="filter-btn" data-filter="published">Published Only</button>
+      <button type="button" class="filter-btn" data-filter="P0">P0 Core</button>
+      <button type="button" class="filter-btn" data-filter="P1">P1 Depth</button>
+      <button type="button" class="filter-btn" data-filter="EXT">Extensions</button>
+      <button type="button" class="filter-btn" data-filter="phase-1">Phase 1</button>
+      <button type="button" class="filter-btn" data-filter="phase-2">Phase 2</button>
+      <button type="button" class="filter-btn" data-filter="phase-3">Phase 3</button>
+      <button type="button" class="filter-btn" data-filter="phase-4">Phase 4</button>
+      <button type="button" class="filter-btn" data-filter="phase-5">Phase 5</button>
+      <input id="searchInput" type="search" placeholder="Search topic, challenge, Postgres, RabbitMQ, Redis..." />
+    </div>
+    <div id="cardsGrid" class="grid"></div>
+  </main>
+
+  <script>
+    (function () {
+      const ITEMS = [{"id":"S01","kind":"session","number":1,"phase":1,"phaseLabel":"Phase 1 · Node.js and application fundamentals","tier":"P0","slug":"s01-event-loop-microtasks-async","relDir":"sessions/s01-event-loop-microtasks-async","topic":"Event loop, microtasks and asynchronous execution","challenge":"Investigate why a health endpoint stalls during a report request.","evidence":"Predict the execution order and compare event-loop delay before and after the change.","published":false,"date":null},{"id":"S02","kind":"session","number":2,"phase":1,"phaseLabel":"Phase 1 · Node.js and application fundamentals","tier":"P0","slug":"s02-promises-bounded-concurrency-cancellation","relDir":"sessions/s02-promises-bounded-concurrency-cancellation","topic":"Promises, bounded concurrency and cancellation","challenge":"Process 1,000 mock lookups without overwhelming a dependency.","evidence":"Record peak concurrency, cancel the batch and verify that no new work starts after cancellation.","published":false,"date":null},{"id":"S03","kind":"session","number":3,"phase":1,"phaseLabel":"Phase 1 · Node.js and application fundamentals","tier":"P0","slug":"s03-streams-pipelines-backpressure","relDir":"sessions/s03-streams-pipelines-backpressure","topic":"Streams, pipelines and backpressure","challenge":"Import a large CSV into a slow destination.","evidence":"Compare memory use across two input sizes and reconcile accepted and rejected row counts.","published":false,"date":null},{"id":"S04","kind":"session","number":4,"phase":1,"phaseLabel":"Phase 1 · Node.js and application fundamentals","tier":"P1","slug":"s04-worker-threads-profiling-memory","relDir":"sessions/s04-worker-threads-profiling-memory","topic":"Worker threads, CPU profiling and memory diagnostics","challenge":"Find the cause of rising latency during repeated exports.","evidence":"Use a CPU profile or heap snapshot to justify the fix, then repeat the workload.","published":false,"date":null},{"id":"S05","kind":"session","number":5,"phase":1,"phaseLabel":"Phase 1 · Node.js and application fundamentals","tier":"P0","slug":"s05-typescript-domain-modelling","relDir":"sessions/s05-typescript-domain-modelling","topic":"TypeScript, domain modelling and business rules","challenge":"Implement the review lifecycle independently of NestJS.","evidence":"Reject an invalid transition, preserve earlier revisions and test the rules without an HTTP server.","published":false,"date":null},{"id":"S06","kind":"session","number":6,"phase":2,"phaseLabel":"Phase 2 · HTTP, NestJS and API design","tier":"P1","slug":"s06-http-lifecycle-headers-status","relDir":"sessions/s06-http-lifecycle-headers-status","topic":"HTTP lifecycle, headers, methods and status codes","challenge":"Build one review endpoint in plain Node.js.","evidence":"Demonstrate a successful request, malformed input and an unsupported method.","published":false,"date":null},{"id":"S07","kind":"session","number":7,"phase":2,"phaseLabel":"Phase 2 · HTTP, NestJS and API design","tier":"P0","slug":"s07-nestjs-modules-di-boundaries","relDir":"sessions/s07-nestjs-modules-di-boundaries","topic":"NestJS modules, dependency injection, scopes and boundaries","challenge":"Refactor a controller that mixes HTTP, business rules and persistence.","evidence":"Swap the repository implementation without changing the business rules.","published":false,"date":null},{"id":"S08","kind":"session","number":8,"phase":2,"phaseLabel":"Phase 2 · HTTP, NestJS and API design","tier":"P0","slug":"s08-runtime-validation-rfc9457-contracts","relDir":"sessions/s08-runtime-validation-rfc9457-contracts","topic":"Runtime validation, exceptions and API contracts","challenge":"Make inconsistent API failures predictable for a client.","evidence":"Contract tests distinguish invalid input, a missing resource and a conflicting decision using RFC 9457 problem details.","published":false,"date":null},{"id":"S09","kind":"session","number":9,"phase":2,"phaseLabel":"Phase 2 · HTTP, NestJS and API design","tier":"P0","slug":"s09-filtering-cursor-pagination-evolution","relDir":"sessions/s09-filtering-cursor-pagination-evolution","topic":"Filtering, sorting, pagination and API evolution","challenge":"Keep the review list navigable when timestamps tie and new rows arrive.","evidence":"Page through a fixed set of original rows without repeats and demonstrate compatibility with an older client.","published":false,"date":null},{"id":"S10","kind":"session","number":10,"phase":2,"phaseLabel":"Phase 2 · HTTP, NestJS and API design","tier":"P0","slug":"s10-authentication-sessions-jwt-expiry","relDir":"sessions/s10-authentication-sessions-jwt-expiry","topic":"Authentication, sessions, JWTs and expiry","challenge":"Add sign-in and sign-out with one chosen authentication model.","evidence":"Test expiry and logout behaviour, then explain how the alternative model would handle revocation.","published":false,"date":null},{"id":"S11","kind":"session","number":11,"phase":2,"phaseLabel":"Phase 2 · HTTP, NestJS and API design","tier":"P0","slug":"s11-authorization-rbac-tenant-isolation","relDir":"sessions/s11-authorization-rbac-tenant-isolation","topic":"Authorization, RBAC and tenant isolation","challenge":"Restrict reads and approvals by project membership and role.","evidence":"Verify allowed and denied operations for two projects through direct API calls.","published":false,"date":null},{"id":"S12","kind":"session","number":12,"phase":3,"phaseLabel":"Phase 3 · PostgreSQL and data integrity","tier":"P0","slug":"s12-relational-modelling-keys-constraints","relDir":"sessions/s12-relational-modelling-keys-constraints","topic":"Relational modelling, keys and constraints","challenge":"Model projects, scenarios, revisions and decisions.","evidence":"Migrate an empty database and show which invalid records the database rejects independently of the API.","published":false,"date":null},{"id":"S13","kind":"session","number":13,"phase":3,"phaseLabel":"Phase 3 · PostgreSQL and data integrity","tier":"P0","slug":"s13-joins-ctes-window-functions","relDir":"sessions/s13-joins-ctes-window-functions","topic":"Joins, aggregation, CTEs and window functions","challenge":"Report pending counts and the latest revision per scenario.","evidence":"Include projects with zero pending reviews and resolve tied timestamps consistently.","published":false,"date":null},{"id":"S14","kind":"session","number":14,"phase":3,"phaseLabel":"Phase 3 · PostgreSQL and data integrity","tier":"P0","slug":"s14-orm-generated-sql-n-plus-1","relDir":"sessions/s14-orm-generated-sql-n-plus-1","topic":"ORM behaviour, generated SQL and N+1 queries","challenge":"Investigate why listing more scenarios triggers more database calls.","evidence":"Compare query counts for 10 and 100 scenarios and verify identical response content after the fix.","published":false,"date":null},{"id":"S15","kind":"session","number":15,"phase":3,"phaseLabel":"Phase 3 · PostgreSQL and data integrity","tier":"P0","slug":"s15-indexes-selectivity-execution-plans","relDir":"sessions/s15-indexes-selectivity-execution-plans","topic":"Indexes, selectivity and execution plans","challenge":"Investigate a slow pending-review query on 200,000 seeded rows.","evidence":"Compare plans, buffers and latency on the same workload. Explain the write cost of any new index.","published":false,"date":null},{"id":"S16","kind":"session","number":16,"phase":3,"phaseLabel":"Phase 3 · PostgreSQL and data integrity","tier":"P0","slug":"s16-transactions-isolation-mvcc","relDir":"sessions/s16-transactions-isolation-mvcc","topic":"Transactions, isolation levels and MVCC","challenge":"Save a decision and its audit history together.","evidence":"Force the audit write to fail and show that no partial decision survives.","published":false,"date":null},{"id":"S17","kind":"session","number":17,"phase":3,"phaseLabel":"Phase 3 · PostgreSQL and data integrity","tier":"P0","slug":"s17-concurrent-writes-optimistic-row-locks","relDir":"sessions/s17-concurrent-writes-optimistic-row-locks","topic":"Concurrent writes, optimistic locking and row locks","challenge":"Let two reviewers decide the same revision simultaneously.","evidence":"Force both requests to observe the same version. Verify one winner, one conflict and one stored decision.","published":false,"date":null},{"id":"S18","kind":"session","number":18,"phase":3,"phaseLabel":"Phase 3 · PostgreSQL and data integrity","tier":"P0","slug":"s18-deadlocks-lock-waits-connection-pools","relDir":"sessions/s18-deadlocks-lock-waits-connection-pools","topic":"Deadlocks, lock waits and connection pools","challenge":"Diagnose why requests queue while database CPU usage stays low.","evidence":"Distinguish waiting for a connection from waiting for a lock and verify recovery under the same load.","published":false,"date":null},{"id":"S19","kind":"session","number":19,"phase":3,"phaseLabel":"Phase 3 · PostgreSQL and data integrity","tier":"P1","slug":"s19-schema-migrations-backward-compatibility","relDir":"sessions/s19-schema-migrations-backward-compatibility","topic":"Schema migrations and backward compatibility","challenge":"Introduce a required field while old and new application versions coexist.","evidence":"Run both versions during migration and demonstrate a safe application rollback before removing the old field.","published":false,"date":null},{"id":"S20","kind":"session","number":20,"phase":4,"phaseLabel":"Phase 4 · Reliability and distributed applications","tier":"P0","slug":"s20-redis-caching-invalidation-stampedes","relDir":"sessions/s20-redis-caching-invalidation-stampedes","topic":"Redis caching, invalidation and cache stampedes","challenge":"Handle a burst of requests for an expired dashboard summary.","evidence":"Count database calls during the burst and verify that a new decision becomes visible within the agreed freshness window.","published":false,"date":null},{"id":"S21","kind":"session","number":21,"phase":4,"phaseLabel":"Phase 4 · Reliability and distributed applications","tier":"P0","slug":"s21-rate-limiting-resource-protection","relDir":"sessions/s21-rate-limiting-resource-protection","topic":"Rate limiting and resource protection","challenge":"Keep one busy tenant from consuming all request capacity.","evidence":"Exercise two tenants concurrently and verify the limit, retry guidance and service for the second tenant.","published":false,"date":null},{"id":"S22","kind":"session","number":22,"phase":4,"phaseLabel":"Phase 4 · Reliability and distributed applications","tier":"P0","slug":"s22-timeouts-retries-jitter-circuit-breakers","relDir":"sessions/s22-timeouts-retries-jitter-circuit-breakers","topic":"Timeouts, retries, jitter, circuit breakers and bulkheads","challenge":"Keep the API responsive while a downstream service slows down.","evidence":"Measure total wait time and retry count. Demonstrate recovery and justify which controls were needed.","published":false,"date":null},{"id":"S23","kind":"session","number":23,"phase":4,"phaseLabel":"Phase 4 · Reliability and distributed applications","tier":"P0","slug":"s23-api-idempotency-ambiguous-timeouts","relDir":"sessions/s23-api-idempotency-ambiguous-timeouts","topic":"API idempotency and ambiguous timeouts","challenge":"Lose the response to a committed approval, then retry the request.","evidence":"Return the original result for a matching retry and reject reuse of the same key with a changed payload.","published":false,"date":null},{"id":"S24","kind":"session","number":24,"phase":4,"phaseLabel":"Phase 4 · Reliability and distributed applications","tier":"P0","slug":"s24-rabbitmq-acks-redelivery-dlq","relDir":"sessions/s24-rabbitmq-acks-redelivery-dlq","topic":"RabbitMQ, acknowledgements, redelivery and dead letters","challenge":"Crash a worker after it stores a job but before it acknowledges the message.","evidence":"Replay the delivery and find one stored job. Show where an invalid message ends up after bounded retries.","published":false,"date":null},{"id":"S25","kind":"session","number":25,"phase":4,"phaseLabel":"Phase 4 · Reliability and distributed applications","tier":"P0","slug":"s25-transactional-outbox-idempotent-consumers","relDir":"sessions/s25-transactional-outbox-idempotent-consumers","topic":"Transactional outbox, publisher confirms and idempotent consumers","challenge":"Stop the broker during approval, then interrupt the relay after publishing.","evidence":"Recover the pending event and verify that duplicate deliveries leave one job for the approval.","published":false,"date":null},{"id":"S26","kind":"session","number":26,"phase":4,"phaseLabel":"Phase 4 · Reliability and distributed applications","tier":"P1","slug":"s26-webhooks-enterprise-apis-resumable-imports","relDir":"sessions/s26-webhooks-enterprise-apis-resumable-imports","topic":"Webhooks, enterprise APIs and resumable imports","challenge":"Resume a paginated external sync after a crash and a repeated notification.","evidence":"Reconcile source IDs, show the saved checkpoint and account for malformed rows without duplicating valid records.","published":false,"date":null},{"id":"S27","kind":"session","number":27,"phase":5,"phaseLabel":"Phase 5 · Production engineering and assessment","tier":"P0","slug":"s27-structured-logs-opentelemetry-metrics-slos","relDir":"sessions/s27-structured-logs-opentelemetry-metrics-slos","topic":"Structured logs, OpenTelemetry, metrics and service objectives","challenge":"Diagnose a latency regression with the cause hidden.","evidence":"Trace one approval across the API, database and worker. Confirm the bottleneck with a second measurement.","published":false,"date":null},{"id":"S28","kind":"session","number":28,"phase":5,"phaseLabel":"Phase 5 · Production engineering and assessment","tier":"P0","slug":"s28-docker-config-readiness-graceful-shutdown","relDir":"sessions/s28-docker-config-readiness-graceful-shutdown","topic":"Docker, configuration, readiness and graceful shutdown","challenge":"Start the stack from a clean checkout, then stop the API during active requests.","evidence":"Show predictable startup failure for invalid configuration and account for every in-flight request during shutdown.","published":false,"date":null},{"id":"S29","kind":"session","number":29,"phase":5,"phaseLabel":"Phase 5 · Production engineering and assessment","tier":"P1","slug":"s29-security-review-cicd-release-rollback","relDir":"sessions/s29-security-review-cicd-release-rollback","topic":"Security review, CI/CD and release rollback","challenge":"Review a change to reviewer permissions and rehearse a failed release.","evidence":"Make CI catch a permission regression, restore the previous release and verify access and stored data.","published":false,"date":null},{"id":"S30","kind":"session","number":30,"phase":5,"phaseLabel":"Phase 5 · Production engineering and assessment","tier":"P0","slug":"s30-incident-response-machine-coding","relDir":"sessions/s30-incident-response-machine-coding","topic":"Independent incident response and machine coding","challenge":"Diagnose a fault in an unfamiliar service and implement a small requirement under time pressure.","evidence":"Submit a working change, regression test, short incident summary and five-minute design defense.","published":false,"date":null},{"id":"E01","kind":"extension","number":1,"phase":null,"phaseLabel":"Extension Track · Protocols","tier":"EXT","slug":"e01-protocols-sse-ws-graphql-grpc","relDir":"extensions/e01-protocols-sse-ws-graphql-grpc","topic":"SSE, WebSockets, GraphQL + DataLoader, gRPC + Protobuf","challenge":"Eliminate a GraphQL resolver N+1 storm with DataLoader and stream live review decisions over SSE/WS cleanly.","evidence":"Prove query batching reduces SQL queries to 1 and live clients recover cleanly across disconnects.","published":false,"date":null},{"id":"E02","kind":"extension","number":2,"phase":null,"phaseLabel":"Extension Track · Enterprise identity","tier":"EXT","slug":"e02-enterprise-identity-oauth2-oidc-saml","relDir":"extensions/e02-enterprise-identity-oauth2-oidc-saml","topic":"OAuth2 authorization code + PKCE, OIDC, refresh-token rotation, SAML","challenge":"Implement refresh-token rotation with reuse detection and OAuth2 PKCE challenge verification.","evidence":"Prove replaying a rotated refresh token revokes the entire token family immediately.","published":false,"date":null},{"id":"E03","kind":"extension","number":3,"phase":null,"phaseLabel":"Extension Track · Database internals","tier":"EXT","slug":"e03-database-internals-rls-indexes-pgbouncer","relDir":"extensions/e03-database-internals-rls-indexes-pgbouncer","topic":"VACUUM behaviour, GIN/partial/covering indexes, Postgres RLS, PgBouncer","challenge":"Enforce PostgreSQL Row-Level Security (RLS) on scenarios and verify partial + covering Index-Only Scans.","evidence":"Prove cross-tenant reads return 0 rows even when an app query omits WHERE project_id.","published":false,"date":null},{"id":"E04","kind":"extension","number":4,"phase":null,"phaseLabel":"Extension Track · Messaging and distributed systems","tier":"EXT","slug":"e04-messaging-distributed-kafka-fencing-hashing","relDir":"extensions/e04-messaging-distributed-kafka-fencing-hashing","topic":"Kafka partitions/offsets/consumer groups, Sagas, replication lag, leases, fencing tokens, consistent hashing","challenge":"Reproduce a stale-lock corruption under a simulated GC pause and fix it with monotonic fencing tokens.","evidence":"Prove the storage layer rejects stale writes carrying an older fencing token.","published":false,"date":null},{"id":"E05","kind":"extension","number":5,"phase":null,"phaseLabel":"Extension Track · Infrastructure","tier":"EXT","slug":"e05-infrastructure-k8s-proxies-tls-mtls","relDir":"extensions/e05-infrastructure-k8s-proxies-tls-mtls","topic":"Kubernetes probes, autoscaling, reverse proxies, TLS and mTLS","challenge":"Diagnose a CrashLoopBackOff probe misconfiguration and verify TLS/mTLS client-cert validation.","evidence":"Separate liveness from dependency readiness and verify rejected untrusted client certificates.","published":false,"date":null},{"id":"E06","kind":"extension","number":6,"phase":null,"phaseLabel":"Extension Track · Advanced resilience","tier":"EXT","slug":"e06-advanced-resilience-distributed-rate-limit","relDir":"extensions/e06-advanced-resilience-distributed-rate-limit","topic":"Distributed Redis Lua rate limiting, hot keys, multi-instance cache coordination","challenge":"Coordinate atomic Redis Lua sliding-window rate limits across 2 concurrent API instances.","evidence":"Prove combined throughput across both instances never exceeds the tenant limit under race load.","published":false,"date":null}];
+      const URLS = {"owner":"vignesh-thangaraj","repo":"senior-be-studio","repoUrl":"https://github.com/vignesh-thangaraj/senior-be-studio","pagesUrl":"https://vignesh-thangaraj.github.io/senior-be-studio"};
+      const PROGRESS_KEY = "be_studio_portal_done_v1";
+
+      let activeFilter = "all";
+      let query = "";
+      const doneMap = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "{}");
+
+      const grid = document.getElementById("cardsGrid");
+      const completedCount = document.getElementById("completedCount");
+
+      function updateCompletedStat() {
+        const count = Object.values(doneMap).filter(Boolean).length;
+        completedCount.textContent = count + " / " + ITEMS.length;
+      }
+
+      function matchesFilter(item) {
+        if (activeFilter === "published" && !item.published) return false;
+        if (activeFilter === "P0" && item.tier !== "P0") return false;
+        if (activeFilter === "P1" && item.tier !== "P1") return false;
+        if (activeFilter === "EXT" && item.kind !== "extension") return false;
+        if (activeFilter.startsWith("phase-")) {
+          const targetPhase = Number(activeFilter.split("-")[1]);
+          if (item.phase !== targetPhase) return false;
+        }
+        if (query) {
+          const hay = (item.id + " " + item.topic + " " + item.challenge + " " + item.evidence + " " + item.phaseLabel).toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      }
+
+      function render() {
+        updateCompletedStat();
+        const filtered = ITEMS.filter(matchesFilter);
+        grid.innerHTML = filtered.map(function (item) {
+          const challengeUrl = URLS.repoUrl + "/blob/main/" + item.relDir + "/CHALLENGE.md";
+          const readmeUrl = URLS.repoUrl + "/tree/main/" + item.relDir;
+          const explainerUrl = "./" + item.relDir + "/explainer/";
+          const selfRaw = localStorage.getItem("be_self_assess_" + item.id);
+          const selfTiers = selfRaw ? Object.values(JSON.parse(selfRaw)).filter(Boolean).length : 0;
+          const checked = doneMap[item.id] ? "checked" : "";
+
+          const actionsHtml = item.published
+            ? '<a class="btn primary" href="' + challengeUrl + '" target="_blank" rel="noopener">1. Blind Challenge</a>' +
+              '<a class="btn" href="' + explainerUrl + '">2. Visualizer</a>' +
+              '<a class="btn" href="' + readmeUrl + '" target="_blank" rel="noopener">3. Deep Guide</a>'
+            : '<span class="evidence">Not generated yet — ask Senior BE Studio: <code>Build ' + item.id + '</code></span>';
+
+          return (
+            '<article class="card' + (item.published ? ' published' : '') + '">' +
+              '<div class="card-top">' +
+                '<div>' +
+                  '<span class="badge">' + item.id + '</span>' +
+                  '<span class="badge">' + item.tier + '</span>' +
+                  (item.published ? '<span class="badge live">LIVE</span>' : '<span class="badge">PLANNED</span>') +
+                  (selfTiers > 0 ? '<span class="badge">Self ' + selfTiers + '/5</span>' : '') +
+                '</div>' +
+                '<label class="check-lbl"><input type="checkbox" data-done="' + item.id + '" ' + checked + ' /> Done</label>' +
+              '</div>' +
+              '<div class="evidence">' + item.phaseLabel + '</div>' +
+              '<h2>' + item.topic + '</h2>' +
+              '<div class="challenge"><strong>Symptom / Task:</strong> ' + item.challenge + '</div>' +
+              '<div class="evidence"><strong>Evidence:</strong> ' + item.evidence + '</div>' +
+              '<div class="actions">' + actionsHtml + '</div>' +
+            '</article>'
+          );
+        }).join("");
+
+        grid.querySelectorAll("input[data-done]").forEach(function (cb) {
+          cb.addEventListener("change", function () {
+            doneMap[cb.getAttribute("data-done")] = cb.checked;
+            localStorage.setItem(PROGRESS_KEY, JSON.stringify(doneMap));
+            updateCompletedStat();
+          });
+        });
+      }
+
+      document.querySelectorAll(".filter-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".filter-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          activeFilter = btn.getAttribute("data-filter");
+          render();
+        });
+      });
+
+      document.getElementById("searchInput").addEventListener("input", function (ev) {
+        query = ev.target.value.trim().toLowerCase();
+        render();
+      });
+
+      document.getElementById("themeBtn").addEventListener("click", function () {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+      });
+
+      document.getElementById("exportProgressBtn").addEventListener("click", function () {
+        const payload = {
+          exportedAt: new Date().toISOString(),
+          done: doneMap,
+          selfAssessments: ITEMS.reduce(function (acc, item) {
+            const raw = localStorage.getItem("be_self_assess_" + item.id);
+            if (raw) acc[item.id] = JSON.parse(raw);
+            return acc;
+          }, {})
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "senior-be-studio-progress.json";
+        a.click();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

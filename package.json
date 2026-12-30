@@ -1,0 +1,35 @@
+{
+  "name": "senior-be-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Senior Backend Engineering Studio (30 stable sessions S01-S30 + 6 extensions E01-E06 around a QA Harness Scenario Review Queue: TS, Node.js, NestJS, PostgreSQL 16, Redis 7, RabbitMQ 3, Docker Compose)",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "infra:up": "docker compose up -d",
+    "infra:down": "docker compose down",
+    "infra:reset": "docker compose down -v && docker compose up -d",
+    "docker:app": "docker compose --profile app up --build",
+    "docker:obs": "docker compose --profile observability up -d",
+    "dev": "npm --workspace @senior-be/review-queue run dev",
+    "dev:worker": "npm --workspace @senior-be/review-queue run dev:worker",
+    "test:domain": "npm --workspace @senior-be/domain test",
+    "test:app": "npm --workspace @senior-be/review-queue test",
+    "validate:repo": "node scripts/validate-repo.mjs",
+    "validate:sessions": "node scripts/validate-session.mjs --all",
+    "test:scripts": "node --test scripts/tests/scripts.test.mjs",
+    "portal": "node scripts/update-portal.mjs",
+    "portal:check": "node scripts/update-portal.mjs --check",
+    "validate": "npm run validate:repo && npm run test:scripts && npm run validate:sessions && npm run portal:check",
+    "test": "npm run validate"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

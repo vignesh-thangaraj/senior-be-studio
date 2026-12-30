@@ -1,0 +1,13 @@
+{
+  "name": "@senior-be/domain",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/review-lifecycle.ts",
+  "exports": {
+    ".": "./src/review-lifecycle.ts"
+  },
+  "scripts": {
+    "test": "node --test test/*.spec.ts"
+  }
+}

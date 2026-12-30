@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "paths": {
+      "@senior-be/contracts": ["../../packages/contracts/src/index.ts"],
+      "@senior-be/domain": ["../../packages/domain/src/review-lifecycle.ts"]
+    }
+  },
+  "include": ["src/**/*.ts"]
+}
